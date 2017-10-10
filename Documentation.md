@@ -6,7 +6,7 @@ Esta aplicación provee a los usuarios de un carrito de compra virtual sobre el 
 
 El diagrama de clases utilizado para este paquete es el que se proporcionó como retroalimentación en el trabajo ECP1:
 
-> Imagen del diagrama de clases
+![Class diagram for Strategy Pattern](https://github.com/MiguelArber/APAW-ECP2-MiguelArber/blob/master/docs/ECP-shoppingCart-article.png)
 
 ## API Rest
 
