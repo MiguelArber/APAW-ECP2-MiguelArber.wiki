@@ -1,0 +1,63 @@
+## Introducción
+
+Esta aplicación provee a los usuarios de un carrito de compra virtual sobre el que pueden realizar varias acciones como añadir o eliminar productos.
+
+### Entidades
+
+El diagrama de clases utilizado para este paquete es el que se proporcionó como retroalimentación en el trabajo ECP1:
+
+> Imagen del diagrama de clases
+
+## API Rest
+
+Las siglas **REST** o *REpresentational State Transfer*, es un tipo de arquitectura de desarrollo web que se apoya en el estándar **HTTP**. **REST** permite crear servicios y aplicaciones que pueden ser usadas por cualquier dispositivo o cliente que entienda **HTTP**.
+
+### Crear un nuevo carrito de la compra
+
+> Admite varias veces el mismo carrito, pero no llamadas sin nombre de carrito o con nombre de carrito vacío.
+
+Ejemplo: `POST /shoppingCart {Carrito}`
+
+|Entrada|Respuesta|Error|
+|-------|---------|-----|
+|Nombre del carrito  `ShoppingCart name: String`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartFieldInvalidException"}`|
+
+### Crear un nuevo artículo
+
+> Admite varias veces el mismo artículo, pero no llamadas sin nombre de artículo o con nombre de artículo vacío.
+
+Ejemplo: `POST /article {Articulo}`
+
+|Entrada|Respuesta|Error|
+|-------|---------|-----|
+|Nombre del artículo  `Article name: String`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ArticleFieldInvalidException"}`|
+
+### Añadir un artículo a un carrito de la compra
+
+> Añade el artículo ecogido al carrito de la compra elegido.
+
+Ejemplo: `POST /article {1:2}`
+
+|Entrada|Respuesta|Error|
+|-------|---------|-----|
+|Id del carrito  `ShoppingCart id: int`  Id del artículo: `Article id: int`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartIdNotFoundException"} {"error":"ArticleIdNotFoundException"}`|
+
+### Listado de artículos en un carrito de la compra
+
+> Devuelve el listado de los id de los artículos en un carrito con el id indicado.
+
+Ejemplo: `GET /shoppingCart/2/articles`
+
+|Parámetros|Respuesta|Error|
+|-------|---------|-----|
+| -- |`OK (200) {{"id":2,"name":"Carrito"},["id":3, "id":5, "id":7]}}`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
+
+### Borrar un artículo de un carrito de la compra
+
+> Elimina un artículo del carrito de la compra. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
+
+Ejemplo: `DELETE /article/1`
+
+|Parámetros|Respuesta|
+|-------|---------|
+| -- |`OK (200)`|
