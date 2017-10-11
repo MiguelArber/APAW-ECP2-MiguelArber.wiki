@@ -1,6 +1,6 @@
 ## Introducción
 
-Esta aplicación provee a los usuarios de un carrito de compra virtual sobre el que pueden realizar varias acciones como añadir o eliminar productos.
+Esta aplicación provee a los usuarios de una "tienda virtual" en la que se puede añadir un carrito de compra virtual y distintos productos, así como eliminarlos.
 
 ### Entidades
 
@@ -42,29 +42,30 @@ Ejemplo: `GET /shoppingCart/1`
 |-------|---------|-----|
 | -- |`OK (200)`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
 
-### Añadir un artículo a un carrito de la compra
+### Obtener un artículo existente
 
-> Añade el artículo ecogido al carrito de la compra elegido.
+> Devuelve el nombre y el ID de un artículo ya existente. En caso de no exisitir el ID devolverá un error.
 
-Ejemplo: `POST /article {1:2}`
-
-|Entrada|Respuesta|Error|
-|-------|---------|-----|
-|Id del carrito  `ShoppingCart id: int`  Id del artículo: `Article id: int`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartIdNotFoundException"} {"error":"ArticleIdNotFoundException"}`|
-
-### Listado de artículos en un carrito de la compra
-
-> Devuelve el listado de los id de los artículos en un carrito con el id indicado.
-
-Ejemplo: `GET /shoppingCart/2/articles`
+Ejemplo: `GET /article/1`
 
 |Parámetros|Respuesta|Error|
 |-------|---------|-----|
-| -- |`OK (200) {{"id":2,"name":"Carrito"},["id":3, "id":5, "id":7]}}`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
+| -- |`OK (200)`|`BAD_REQUEST (400) {"error":"ArticleIdNotFoundException"} {"error":"RequestInvalidException"}`|
 
-### Borrar un artículo de un carrito de la compra
+### Borrar un carrito
 
-> Elimina un artículo del carrito de la compra. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
+> Elimina un carrito de la compra. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
+
+Ejemplo: `DELETE /shoppingCart/1`
+
+|Parámetros|Respuesta|
+|-------|---------|
+| -- |`OK (200)`|
+
+
+### Borrar un artículo
+
+> Elimina un artículo. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
 
 Ejemplo: `DELETE /article/1`
 
@@ -72,7 +73,28 @@ Ejemplo: `DELETE /article/1`
 |-------|---------|
 | -- |`OK (200)`|
 
+## Posibles futuras mejoras:
 
-##### Anotaciones:
+> ### Añadir un artículo a un carrito de la compra
 
-En la primera issue los test realizados al inicio no fueron correctos.
+> Añade el artículo ecogido al carrito de la compra elegido.
+
+> Ejemplo: `POST /article {1:2}`
+
+> |Entrada|Respuesta|Error|
+> |-------|---------|-----|
+> |Id del carrito  `ShoppingCart id: int`  Id del artículo: `Article id: int`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartIdNotFoundException"} {"error":"ArticleIdNotFoundException"}`|
+
+> ### Listado de artículos en un carrito de la compra
+
+> Devuelve el listado de los id de los artículos en un carrito con el id indicado.
+
+> Ejemplo: `GET /shoppingCart/2/articles`
+
+> |Parámetros|Respuesta|Error|
+> |-------|---------|-----|
+> | -- |`OK (200) {{"id":2,"name":"Carrito"},["id":3, "id":5, "id":7]}}`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
+
+
+> ##### Anotaciones:
+> En la primera issue el TDD realizado no fue del todo correcto.
