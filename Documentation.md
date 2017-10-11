@@ -22,7 +22,7 @@ Ejemplo: `POST /shoppingCart {Carrito}`
 |-------|---------|-----|
 |Nombre del carrito  `ShoppingCart name: String`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartFieldInvalidException"}`|
 
-### Crear un nuevo artículo
+### Crear un nuevo articulo
 
 > Admite varias veces el mismo artículo, pero no llamadas sin nombre de artículo o con nombre de artículo vacío.
 
@@ -42,7 +42,7 @@ Ejemplo: `GET /shoppingCart/1`
 |-------|---------|-----|
 | -- |`OK (200)`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
 
-### Obtener un artículo existente
+### Obtener un articulo existente
 
 > Devuelve el nombre y el ID de un artículo ya existente. En caso de no exisitir el ID devolverá un error.
 
@@ -63,7 +63,7 @@ Ejemplo: `DELETE /shoppingCart/1`
 | -- |`OK (200)`|
 
 
-### Borrar un artículo
+### Borrar un articulo
 
 > Elimina un artículo. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
 
@@ -75,7 +75,7 @@ Ejemplo: `DELETE /article/1`
 
 ## Posibles futuras mejoras:
 
-> ### Añadir un artículo a un carrito de la compra
+> ### Añadir un articulo a un carrito de la compra
 
 > Añade el artículo ecogido al carrito de la compra elegido.
 
@@ -85,7 +85,7 @@ Ejemplo: `DELETE /article/1`
 > |-------|---------|-----|
 > |Id del carrito  `ShoppingCart id: int`  Id del artículo: `Article id: int`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ShoppingCartIdNotFoundException"} {"error":"ArticleIdNotFoundException"}`|
 
-> ### Listado de artículos en un carrito de la compra
+> ### Listado de articulos en un carrito de la compra
 
 > Devuelve el listado de los id de los artículos en un carrito con el id indicado.
 
