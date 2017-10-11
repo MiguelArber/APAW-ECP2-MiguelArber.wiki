@@ -61,3 +61,8 @@ Ejemplo: `DELETE /article/1`
 |Parámetros|Respuesta|
 |-------|---------|
 | -- |`OK (200)`|
+
+
+##### Anotaciones:
+
+En la primera issue los test realizados al inicio no fueron correctos.
