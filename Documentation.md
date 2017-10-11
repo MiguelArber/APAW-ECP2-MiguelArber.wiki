@@ -32,6 +32,16 @@ Ejemplo: `POST /article {Articulo}`
 |-------|---------|-----|
 |Nombre del artículo  `Article name: String`|`CREATED (201)`|`BAD_REQUEST (400)  {"error":"ArticleFieldInvalidException"}`|
 
+### Obtener un carrito existente
+
+> Devuelve el nombre y el ID de un carrito ya existente. En caso de no exisitir el ID devolverá un error.
+
+Ejemplo: `GET /shoppingCart/1`
+
+|Parámetros|Respuesta|Error|
+|-------|---------|-----|
+| -- |`OK (200)`|`BAD_REQUEST (400) {"error":"ShoppingCartIdNotFoundException"} {"error":"RequestInvalidException"}`|
+
 ### Añadir un artículo a un carrito de la compra
 
 > Añade el artículo ecogido al carrito de la compra elegido.
