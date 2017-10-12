@@ -54,24 +54,24 @@ Ejemplo: `GET /article/1`
 
 ### Borrar un carrito
 
-> Elimina un carrito de la compra. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
+> Elimina un carrito de la compra. Devuelve OK si lo consigue, devuelve BAD_REQUEST en caso contrario.
 
 Ejemplo: `DELETE /shoppingCart/1`
 
-|Parámetros|Respuesta|
-|-------|---------|
-| -- |`OK (200)`|
+|Parámetros|Respuesta|Error|
+|-------|---------|--------|
+| -- |`OK (200)`|`BAD_REQUEST (400) {"error":"RequestInvalidException"}`
 
 
 ### Borrar un articulo
 
-> Elimina un artículo. Siempre devuelve OK, incluso si el artículo ya ha sido eliminado.
+> Elimina un artículo. Devuelve OK si lo consigue, devuelve BAD_REQUEST en caso contrario.
 
 Ejemplo: `DELETE /article/1`
 
-|Parámetros|Respuesta|
-|-------|---------|
-| -- |`OK (200)`|
+|Parámetros|Respuesta|Error|
+|-------|---------|--------|
+| -- |`OK (200)`|`BAD_REQUEST (400) {"error":"RequestInvalidException"}`|
 
 ## Posibles futuras mejoras:
 
